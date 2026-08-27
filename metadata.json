@@ -1,0 +1,6 @@
+{
+  "name": "Espacio Público",
+  "description": "Plataforma estratégica para el fortalecimiento y sostenibilidad de organizaciones sociales.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
