@@ -184,17 +184,10 @@ export const CaseResultSingapur: React.FC<CaseResultSingapurProps> = ({
   return (
     <div className="bg-[#FAF9F5] min-h-screen font-outfit text-[#18181B]">
       {/* 1. HERO CON EL RESULTADO */}
-      <section className="relative bg-[#121E2B] text-white overflow-hidden pt-28 sm:pt-32 pb-20 sm:pb-24 border-b border-white/10">
-        {/* Foto de portada oscurecida */}
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <img
-            src={HERO_IMAGE_URL}
-            alt="Estudiantes mayahablantes rumbo al mundial F1 in Schools en Singapur"
-            className="w-full h-full object-cover object-center opacity-40 scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#121E2B] via-[#121E2B]/85 to-[#121E2B]/70" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#121E2B]/80 via-transparent to-[#121E2B]" />
-        </div>
+      <section className="relative bg-[#121E2B] text-white overflow-hidden pt-28 sm:pt-32 pb-16 sm:pb-24 border-b border-white/10">
+        {/* Subtle ambient glow */}
+        <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#FA8028]/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-[#8E44AD]/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
           {/* Back button */}
@@ -209,30 +202,45 @@ export const CaseResultSingapur: React.FC<CaseResultSingapurProps> = ({
             </button>
           </div>
 
-          <div className="max-w-4xl space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FA8028]/15 border border-[#FA8028]/40 text-[#FA8028] text-xs font-bold uppercase tracking-widest backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-[#FA8028] animate-pulse" />
-              Rumbo a Singapur · El talento no tiene código postal
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Texto a la izquierda sin tapar la fotografía */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FA8028]/15 border border-[#FA8028]/40 text-[#FA8028] text-xs font-bold uppercase tracking-widest backdrop-blur-md">
+                <span className="w-2 h-2 rounded-full bg-[#FA8028] animate-pulse" />
+                Rumbo a Singapur · El talento no tiene código postal
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.08] text-white">
+                Cómo 4 estudiantes mayahablantes recaudaron{' '}
+                <span className="text-[#FA8028]">$1.5 millones de pesos</span> para representar a México en Singapur
+              </h1>
+
+              <p className="text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
+                De un municipio recién creado en Campeche sin patrocinadores locales hasta las Finales Mundiales Aramco F1 in Schools en Resorts World Sentosa, con método, vocería y vinculación estratégica.
+              </p>
+
+              <div className="pt-2 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={onOpenBooking}
+                  className="px-7 py-4 rounded-full bg-[#FA8028] hover:bg-[#E6711B] text-white font-extrabold text-sm sm:text-base tracking-wide transition-all shadow-xl hover:shadow-2xl active:scale-[0.98] inline-flex items-center gap-3 cursor-pointer"
+                >
+                  <span>Agenda una llamada de diagnóstico</span>
+                  <ArrowRight className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
-              Cómo 4 estudiantes mayahablantes recaudaron{' '}
-              <span className="text-[#FA8028]">$1.5 millones de pesos</span> para representar a México en Singapur
-            </h1>
-
-            <p className="text-base sm:text-xl text-slate-200 max-w-3xl leading-relaxed font-normal">
-              De un municipio recién creado en Campeche sin patrocinadores locales hasta las Finales Mundiales Aramco F1 in Schools en Resorts World Sentosa, con método, vocería y vinculación estratégica.
-            </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={onOpenBooking}
-                className="px-7 py-4 rounded-full bg-[#FA8028] hover:bg-[#E6711B] text-white font-extrabold text-sm sm:text-base tracking-wide transition-all shadow-xl hover:shadow-2xl active:scale-[0.98] inline-flex items-center gap-3 cursor-pointer"
-              >
-                <span>Agenda una llamada de diagnóstico</span>
-                <ArrowRight className="w-5 h-5" />
-              </button>
+            {/* Foto de portada a la derecha, más clara y completamente libre de texto */}
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[16/11] sm:aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-[#0D1620]">
+                <img
+                  src={HERO_IMAGE_URL}
+                  alt="Estudiantes mayahablantes rumbo al mundial F1 in Schools en Singapur"
+                  className="w-full h-full object-cover object-center opacity-95"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#121E2B]/35 via-transparent to-[#121E2B]/10 pointer-events-none" />
+              </div>
             </div>
           </div>
         </div>
