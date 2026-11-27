@@ -5,9 +5,10 @@ import { CASE_RESULTS } from '../data/caseResults';
 interface AboutUsProps {
   onOpenBooking: () => void;
   onOpenTraining: () => void;
+  onSelectCaseResult?: (caseId: string) => void;
 }
 
-export const AboutUs: React.FC<AboutUsProps> = ({ onOpenBooking, onOpenTraining }) => {
+export const AboutUs: React.FC<AboutUsProps> = ({ onOpenBooking, onOpenTraining, onSelectCaseResult }) => {
   const caseResults = CASE_RESULTS;
 
   return (
@@ -273,29 +274,53 @@ export const AboutUs: React.FC<AboutUsProps> = ({ onOpenBooking, onOpenTraining 
 
           {/* 3x3 Card Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {caseResults.map((item, idx) => (
-              <div 
-                key={idx}
-                className="bg-white rounded-2xl overflow-hidden border border-black/10 shadow-xs hover:shadow-md hover:border-[#FA8028] transition-all group flex flex-col"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
-                  <img 
-                    src={item.imageUrl} 
-                    alt={item.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-3 left-3 bg-[#121E2B]/90 backdrop-blur-md px-3 py-1 rounded-full text-white text-[10px] font-bold uppercase tracking-wider">
-                    {item.tag}
+            {caseResults.map((item) => {
+              const isSingapurCase = item.id === '5' && Boolean(onSelectCaseResult);
+              return (
+                <div
+                  key={item.id}
+                  role={isSingapurCase ? 'button' : undefined}
+                  tabIndex={isSingapurCase ? 0 : undefined}
+                  onClick={isSingapurCase ? () => onSelectCaseResult?.(item.id) : undefined}
+                  onKeyDown={
+                    isSingapurCase
+                      ? (e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            onSelectCaseResult?.(item.id);
+                          }
+                        }
+                      : undefined
+                  }
+                  className={`bg-white rounded-2xl overflow-hidden border border-black/10 shadow-xs hover:shadow-md hover:border-[#FA8028] transition-all group flex flex-col ${
+                    isSingapurCase ? 'cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FA8028]' : ''
+                  }`}
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                    <img
+                      src={item.imageUrl}
+                      alt={item.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute top-3 left-3 bg-[#121E2B]/90 backdrop-blur-md px-3 py-1 rounded-full text-white text-[10px] font-bold uppercase tracking-wider">
+                      {item.tag}
+                    </div>
+                  </div>
+
+                  <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <h3 className="font-extrabold text-base sm:text-lg text-[#121E2B] group-hover:text-[#FA8028] transition-colors leading-snug">
+                      {item.title}
+                    </h3>
+                    {isSingapurCase && (
+                      <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#FA8028]">
+                        <span>Ver caso completo</span>
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                      </div>
+                    )}
                   </div>
                 </div>
-
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                  <h3 className="font-extrabold text-base sm:text-lg text-[#121E2B] group-hover:text-[#FA8028] transition-colors leading-snug">
-                    {item.title}
-                  </h3>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
         </div>

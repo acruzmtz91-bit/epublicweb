@@ -62,7 +62,9 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onOpenB
             <button
               onClick={() => onNavigate('about')}
               className={`text-base font-bold transition-colors cursor-pointer ${
-                currentView === 'about' ? 'text-white' : 'text-[#FA8028] hover:text-white'
+                currentView === 'about' || currentView === 'case-result-detail'
+                  ? 'text-white'
+                  : 'text-[#FA8028] hover:text-white'
               }`}
             >
               Nosotros

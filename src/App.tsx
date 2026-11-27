@@ -12,6 +12,7 @@ import { SolutionCenterDetail } from './components/SolutionCenterDetail';
 import { OrganizationDiagnostic } from './components/OrganizationDiagnostic';
 import { ResourceLibrary } from './components/ResourceLibrary';
 import { AboutUs } from './components/AboutUs';
+import { CaseResultSingapur } from './components/CaseResultSingapur';
 import { SessionScheduler } from './components/SessionScheduler';
 import { TrainingHostModal } from './components/TrainingHostModal';
 import { ResourceDetail } from './components/ResourceDetail';
@@ -26,6 +27,7 @@ export default function App() {
   const [bookingOpen, setBookingOpen] = useState<boolean>(false);
   const [trainingOpen, setTrainingOpen] = useState<boolean>(false);
   const [selectedResourceId, setSelectedResourceId] = useState<string>('pb-1');
+  const [selectedCaseResultId, setSelectedCaseResultId] = useState<string>('5');
   const [prefilledDiagnosticData, setPrefilledDiagnosticData] = useState<any>(null);
 
   const handleNavigate = (view: ViewMode, centerId?: string, targetSectionId?: string) => {
@@ -57,6 +59,11 @@ export default function App() {
   const handleNavigateResource = (resourceId: string) => {
     setSelectedResourceId(resourceId);
     handleNavigate('resource-detail');
+  };
+
+  const handleSelectCaseResult = (caseId: string) => {
+    setSelectedCaseResultId(caseId);
+    handleNavigate('case-result-detail');
   };
 
   const handleOpenBookingWithData = (diagData: any) => {
@@ -114,6 +121,7 @@ export default function App() {
           <AboutUs
             onOpenBooking={handleOpenBooking}
             onOpenTraining={handleOpenTraining}
+            onSelectCaseResult={handleSelectCaseResult}
           />
         )}
 
@@ -142,6 +150,14 @@ export default function App() {
           <AboutUs
             onOpenBooking={handleOpenBooking}
             onOpenTraining={handleOpenTraining}
+            onSelectCaseResult={handleSelectCaseResult}
+          />
+        )}
+
+        {currentView === 'case-result-detail' && selectedCaseResultId === '5' && (
+          <CaseResultSingapur
+            onBack={() => handleNavigate('about', undefined, 'resultados-aliados')}
+            onOpenBooking={handleOpenBooking}
           />
         )}
 

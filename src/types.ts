@@ -2,6 +2,7 @@ export type ViewMode =
   | 'home' 
   | 'solution-center' 
   | 'case-studies' 
+  | 'case-result-detail'
   | 'library' 
   | 'about' 
   | 'diagnostic' 
