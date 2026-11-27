@@ -480,32 +480,6 @@ export const CaseResultSingapur: React.FC<CaseResultSingapurProps> = ({
 
                         <div className="lg:col-span-6 flex flex-col gap-4 justify-between">
                           <a
-                            href="https://www.debate.com.mx/cultura/Encendiendo-suenos.-Alumnos-de-Conalep-representaran-a-Mexico-en-mundial-de-Singapur-con-prototipo-de-F1--20230714-0093.html"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex-1 p-5 rounded-2xl bg-[#FAF9F5] border border-black/10 hover:border-[#FA8028] hover:shadow-md transition-all flex flex-col justify-between gap-3 group"
-                          >
-                            <div className="space-y-2">
-                              <div className="flex items-center justify-between">
-                                <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#FA8028]">
-                                  <Newspaper className="w-3.5 h-3.5" />
-                                  El Debate · Vinculación comunitaria
-                                </span>
-                                <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-[#FA8028] transition-colors" />
-                              </div>
-                              <h4 className="font-extrabold text-base text-[#121E2B] group-hover:text-[#FA8028] transition-colors leading-snug">
-                                Encendiendo sueños: alumnos de Conalep representarán a México en mundial de Singapur con prototipo de F1
-                              </h4>
-                              <p className="text-xs sm:text-sm text-slate-600">
-                                Evidencia de actividades abiertas que hicieron a la comunidad parte activa del logro.
-                              </p>
-                            </div>
-                            <span className="text-xs font-bold text-[#8E44AD] inline-flex items-center gap-1">
-                              Leer nota completa <ArrowRight className="w-3.5 h-3.5" />
-                            </span>
-                          </a>
-
-                          <a
                             href="https://www.mexicogp.mx/noticia/telcel-aeromexico-y-el-mexico-gp-unenesfuerzos-para-impulsar-a-equipo-mexicano-en-f1-in-schools/"
                             target="_blank"
                             rel="noopener noreferrer"
@@ -530,6 +504,71 @@ export const CaseResultSingapur: React.FC<CaseResultSingapurProps> = ({
                               Leer nota completa <ArrowRight className="w-3.5 h-3.5" />
                             </span>
                           </a>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Evidencias para Verificación (Paso 06) — notas periodísticas con previsualización */}
+                  {step.id === 'verificacion' && (
+                    <div className="pt-4 border-t border-slate-100 space-y-6">
+                      <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#FA8028]">
+                        <Newspaper className="w-4 h-4" />
+                        <span>Notas periodísticas que ratificaron la historia</span>
+                      </div>
+
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        {/* El Debate — con previsualización de imagen */}
+                        <a
+                          href="https://www.debate.com.mx/cultura/Encendiendo-suenos.-Alumnos-de-Conalep-representaran-a-Mexico-en-mundial-de-Singapur-con-prototipo-de-F1--20230714-0093.html"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-2xl overflow-hidden border border-black/10 hover:border-[#FA8028] hover:shadow-lg transition-all flex flex-col group bg-white"
+                        >
+                          {/* Preview image */}
+                          <div className="relative aspect-[16/9] overflow-hidden bg-slate-100">
+                            <img
+                              src="https://www.debate.com.mx/export/sites/debate/img/2023/07/14/encendiendo_suexos_alumnos_de_conalep_representarxn_a_mxxico_en_mundial_de_singapur_con_prototipo_de_f1_1.jpg_423682103.jpg"
+                              alt="Encendiendo sueños — Alumnos de Conalep en El Debate"
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                              onError={(e) => {
+                                (e.target as HTMLImageElement).src = 'https://res.cloudinary.com/dkmxyuqas/image/upload/v1786567326/copy_of_img-20230915-wa0053_uwus0r.jpg';
+                              }}
+                            />
+                            <div className="absolute top-3 left-3 bg-[#121E2B]/90 backdrop-blur-md px-3 py-1 rounded-full text-white text-[10px] font-bold uppercase tracking-wider">
+                              El Debate
+                            </div>
+                          </div>
+
+                          {/* Card body */}
+                          <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                            <div className="space-y-2">
+                              <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#FA8028]">
+                                <Newspaper className="w-3.5 h-3.5" />
+                                Vinculación comunitaria · Terceros ratifican la historia
+                              </span>
+                              <h4 className="font-extrabold text-base sm:text-lg text-[#121E2B] group-hover:text-[#FA8028] transition-colors leading-snug">
+                                Encendiendo sueños: alumnos de Conalep representarán a México en mundial de Singapur con prototipo de F1
+                              </h4>
+                              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Nota periodística publicada por un medio independiente que verificó y amplificó la historia, dando respaldo externo ante empresas y posibles donantes.
+                              </p>
+                            </div>
+                            <span className="text-xs font-bold text-[#8E44AD] inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                              Leer nota completa <ExternalLink className="w-3.5 h-3.5" />
+                            </span>
+                          </div>
+                        </a>
+
+                        {/* Espacio para más notas periodísticas futuras */}
+                        <div className="rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/50 flex flex-col items-center justify-center p-8 text-center space-y-3 min-h-[300px]">
+                          <Newspaper className="w-10 h-10 text-slate-300" />
+                          <p className="text-sm font-bold text-slate-400">
+                            Otros medios replicaron la historia sin contacto directo
+                          </p>
+                          <p className="text-xs text-slate-400 max-w-xs">
+                            La cobertura orgánica de terceros fue la prueba que las empresas encontraban al investigarnos antes de confirmar su donativo.
+                          </p>
                         </div>
                       </div>
                     </div>
