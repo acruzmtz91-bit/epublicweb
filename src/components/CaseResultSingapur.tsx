@@ -478,32 +478,7 @@ export const CaseResultSingapur: React.FC<CaseResultSingapurProps> = ({
                           </div>
                         </div>
 
-                        <div className="lg:col-span-6 flex flex-col gap-4 justify-between">
-                          <a
-                            href="https://www.mexicogp.mx/noticia/telcel-aeromexico-y-el-mexico-gp-unenesfuerzos-para-impulsar-a-equipo-mexicano-en-f1-in-schools/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex-1 p-5 rounded-2xl bg-[#FAF9F5] border border-black/10 hover:border-[#FA8028] hover:shadow-md transition-all flex flex-col justify-between gap-3 group"
-                          >
-                            <div className="space-y-2">
-                              <div className="flex items-center justify-between">
-                                <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#FA8028]">
-                                  <Newspaper className="w-3.5 h-3.5" />
-                                  Mexico GP · Visibilización de aliados
-                                </span>
-                                <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-[#FA8028] transition-colors" />
-                              </div>
-                              <h4 className="font-extrabold text-base text-[#121E2B] group-hover:text-[#FA8028] transition-colors leading-snug">
-                                Telcel, Aeroméxico y el México GP unen esfuerzos para impulsar a equipo mexicano en F1 in Schools
-                              </h4>
-                              <p className="text-xs sm:text-sm text-slate-600">
-                                Visibilizar públicamente a los patrocinadores fortaleció la confianza de nuevas empresas aliadas.
-                              </p>
-                            </div>
-                            <span className="text-xs font-bold text-[#8E44AD] inline-flex items-center gap-1">
-                              Leer nota completa <ArrowRight className="w-3.5 h-3.5" />
-                            </span>
-                          </a>
+                        <div className="lg:col-span-6">
                         </div>
                       </div>
                     </div>
@@ -560,16 +535,47 @@ export const CaseResultSingapur: React.FC<CaseResultSingapurProps> = ({
                           </div>
                         </a>
 
-                        {/* Espacio para más notas periodísticas futuras */}
-                        <div className="rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/50 flex flex-col items-center justify-center p-8 text-center space-y-3 min-h-[300px]">
-                          <Newspaper className="w-10 h-10 text-slate-300" />
-                          <p className="text-sm font-bold text-slate-400">
-                            Otros medios replicaron la historia sin contacto directo
-                          </p>
-                          <p className="text-xs text-slate-400 max-w-xs">
-                            La cobertura orgánica de terceros fue la prueba que las empresas encontraban al investigarnos antes de confirmar su donativo.
-                          </p>
-                        </div>
+                        {/* Mexico GP — con previsualización de imagen */}
+                        <a
+                          href="https://www.mexicogp.mx/noticia/telcel-aeromexico-y-el-mexico-gp-unenesfuerzos-para-impulsar-a-equipo-mexicano-en-f1-in-schools/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-2xl overflow-hidden border border-black/10 hover:border-[#FA8028] hover:shadow-lg transition-all flex flex-col group bg-white"
+                        >
+                          {/* Preview image */}
+                          <div className="relative aspect-[16/9] overflow-hidden bg-slate-100">
+                            <img
+                              src="https://www.mexicogp.mx/noticia/telcel-aeromexico-y-el-mexico-gp-unenesfuerzos-para-impulsar-a-equipo-mexicano-en-f1-in-schools/og-image.jpg"
+                              alt="Telcel, Aeroméxico y el México GP — F1 in Schools"
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                              onError={(e) => {
+                                (e.target as HTMLImageElement).src = 'https://res.cloudinary.com/dkmxyuqas/image/upload/v1786567326/copy_of_img-20230915-wa0053_uwus0r.jpg';
+                              }}
+                            />
+                            <div className="absolute top-3 left-3 bg-[#121E2B]/90 backdrop-blur-md px-3 py-1 rounded-full text-white text-[10px] font-bold uppercase tracking-wider">
+                              Mexico GP
+                            </div>
+                          </div>
+
+                          {/* Card body */}
+                          <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                            <div className="space-y-2">
+                              <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#FA8028]">
+                                <Newspaper className="w-3.5 h-3.5" />
+                                Visibilización de aliados · Confianza corporativa
+                              </span>
+                              <h4 className="font-extrabold text-base sm:text-lg text-[#121E2B] group-hover:text-[#FA8028] transition-colors leading-snug">
+                                Telcel, Aeroméxico y el México GP unen esfuerzos para impulsar a equipo mexicano en F1 in Schools
+                              </h4>
+                              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Visibilizar públicamente a los patrocinadores en portales de alto perfil fortaleció la confianza de nuevas empresas aliadas.
+                              </p>
+                            </div>
+                            <span className="text-xs font-bold text-[#8E44AD] inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                              Leer nota completa <ExternalLink className="w-3.5 h-3.5" />
+                            </span>
+                          </div>
+                        </a>
                       </div>
                     </div>
                   )}
